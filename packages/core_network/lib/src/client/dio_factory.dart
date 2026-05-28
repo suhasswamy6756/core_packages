@@ -1,3 +1,5 @@
+import 'package:core_network/src/auth/auth_service.dart';
+import 'package:core_network/src/interceptors/auth_interceptors.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -7,6 +9,7 @@ import 'network_config.dart';
 class DioFactory {
   static Dio create({
     required NetworkConfig config,
+    required AuthService authService,
   }) {
     final dio = Dio(
       BaseOptions(
@@ -18,6 +21,12 @@ class DioFactory {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
+      ),
+    );
+
+     dio.interceptors.add(
+      AuthInterceptor(
+        authService: authService,
       ),
     );
 
